@@ -12,7 +12,7 @@ const navigate = (to) => { location.hash = to; };
 function AuthCard({ title, children }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-emerald-50 to-blue-100 p-4">
-      <div className="card w-full max-w-sm p-6"><div className="mb-4 flex justify-center"><a href="#/"><Logo /></a></div>
+      <div className="card w-full max-w-sm p-6"><a href="#/" className="mb-4 block"><img src="logo.jpg" alt="Foundation logo, 2026" width="960" height="640" className="w-full rounded-xl" /></a>
         <h1 className="mb-4 text-center text-lg font-semibold">{title}</h1>
         {!configured && <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">The database is not connected yet. Add your Supabase URL and anon key to <code>config.js</code> (see the README).</p>}
         {children}

@@ -82,9 +82,10 @@ export function Public({ page }) {
       <main className="flex-1" key={page}>
         {views[page] || <>
           <section className="bg-gradient-to-br from-emerald-700 via-teal-700 to-blue-800 px-4 py-16 text-white sm:py-24">
-            <div className="mx-auto max-w-6xl"><h1 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl">Smart BeatTU Foundation</h1>
+            <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2"><div><h1 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl">Smart BeatTU Foundation</h1>
               <p className="mt-4 max-w-xl text-emerald-50">Members, donors and volunteers working together for our community, with every contribution and expense recorded.</p>
               <div className="mt-7 flex flex-wrap gap-3"><a href="#/projects" className="rounded-lg bg-white px-5 py-2.5 font-semibold text-emerald-800">Our Projects</a><a href="#/contact" className="rounded-lg border border-white/60 px-5 py-2.5 font-semibold">Get in touch</a></div></div>
+              <img src="logo.jpg" alt="Foundation logo, 2026" width="960" height="640" className="w-full rounded-2xl shadow-2xl" /></div>
           </section>
           <div className="mx-auto mt-8 grid max-w-6xl gap-4 px-4 md:grid-cols-3">
             {[[FiUsers, 'Membership', 'A registered community with a unique ID for every member.'], [FiHeart, 'Giving', 'Donations by cash, bKash, Nagad or bank, recorded by our team.'], [FiShield, 'Accountability', 'A ledger of income and spending kept by authorised staff.']].map(([I, t, d]) => <div key={t} className="card p-5"><I className="mb-2 text-2xl text-emerald-600" /><h3 className="font-semibold">{t}</h3><p className="text-sm text-slate-500">{d}</p></div>)}

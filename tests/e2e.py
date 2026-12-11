@@ -58,7 +58,7 @@ with sync_playwright() as p:
         pg.locator('tr', has_text='Karim Mia').get_by_label('Edit').click(); pg.fill('#full_name', 'Karim Ahmed'); save(); expect(table()).to_contain_text('Karim Ahmed')
     check('edit member', member_edit)
     def id_card():
-        pg.locator('tr', has_text='রহিম').get_by_label('ID card').click(); expect(dlg).to_contain_text('SBF-0001'); expect(dlg.locator('img')).to_be_visible()
+        pg.locator('tr', has_text='রহিম').get_by_label('ID card').click(); expect(dlg).to_contain_text('SBF-0001'); expect(dlg.locator('img.rounded-full')).to_be_visible()
         pg.screenshot(path=f'{SHOTS}/idcard.png'); pg.emulate_media(media='print'); pg.pdf(path=f'{SHOTS}/idcard-print.pdf'); pg.emulate_media(media='screen'); pg.keyboard.press('Escape')
     check('printable ID card', id_card)
     def member_delete():

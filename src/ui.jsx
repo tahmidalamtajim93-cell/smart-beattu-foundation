@@ -103,11 +103,7 @@ export function useLoad(fn, deps) {
 
 export const Logo = ({ light }) => (
   <span className="flex items-center gap-2.5">
-    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
-      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#10b981" /><stop offset="1" stopColor="#2563eb" /></linearGradient></defs>
-      <rect width="40" height="40" rx="11" fill="url(#lg)" />
-      <path d="M7 22h6l3-9 6 16 4-11 2 4h5" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <img src="emblem.jpg" alt="" width="74" height="34" className="h-[34px] w-auto rounded-lg" />
     <span className={`text-lg font-bold tracking-tight ${light ? 'text-white' : 'text-slate-900'}`}>Smart BeatTU</span>
   </span>
 );
