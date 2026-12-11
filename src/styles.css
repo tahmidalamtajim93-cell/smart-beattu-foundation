@@ -20,3 +20,6 @@
   body:has(.id-card) .modal { position: static; background: none; display: block; }
   body:has(.id-card) .modal > div { box-shadow: none; max-height: none; overflow: visible; }
 }
+.confetti { position: absolute; top: -20px; width: 10px; height: 16px; animation: fall linear infinite; }
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }

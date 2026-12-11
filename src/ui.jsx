@@ -103,7 +103,7 @@ export function useLoad(fn, deps) {
 
 export const Logo = ({ light }) => (
   <span className="flex items-center gap-2.5">
-    <img src="emblem.jpg" alt="" width="74" height="34" className="h-[34px] w-auto rounded-lg" />
+    <img src="emblem.png" alt="" width="71" height="34" className={`h-[34px] w-auto rounded-lg ${light ? 'bg-white p-0.5' : ''}`} />
     <span className={`text-lg font-bold tracking-tight ${light ? 'text-white' : 'text-slate-900'}`}>Smart BeatTU</span>
   </span>
 );

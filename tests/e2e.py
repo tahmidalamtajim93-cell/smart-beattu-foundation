@@ -31,6 +31,14 @@ with sync_playwright() as p:
     def add(one): pg.get_by_role('button', name=f'Add {one}', exact=True).click()
     def table(): return pg.locator('table')
 
+    def inaugurate():
+        pg.goto(B + '/'); pg.get_by_role('button', name='উদ্বোধন করুন').wait_for(); pg.screenshot(path=f'{SHOTS}/ceremony.png')
+        pg.get_by_role('button', name='উদ্বোধন করুন').click(); expect(pg.get_by_role('heading', name='শুভ উদ্বোধন!')).to_be_visible(); pg.wait_for_timeout(2000); pg.screenshot(path=f'{SHOTS}/celebrate.png')
+        first = api('GET', '/rest/v1/settings?id=eq.1')[1][0]['launched_at']
+        assert api('POST', '/rest/v1/rpc/inaugurate', {})[1] == first, 'date must not change'
+        pg.get_by_role('button', name='ওয়েবসাইটে প্রবেশ করুন').click(); expect(pg.locator('header')).to_be_visible()
+        other = br.new_context().new_page(); other.goto(B + '/'); expect(other.locator('header')).to_be_visible(); assert other.get_by_role('button', name='উদ্বোধন করুন').count() == 0; other.close()
+    check('inauguration happens only once', inaugurate)
     def public_pages():
         for h in ['', 'about', 'projects', 'activities', 'events', 'notices', 'contact']:
             pg.goto(B + '/#/' + h); pg.wait_for_load_state('networkidle'); expect(pg.locator('main')).to_be_visible()

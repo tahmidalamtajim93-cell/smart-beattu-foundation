@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { auth, configured, db, getSession, onAuth } from './api';
 import { Admin } from './admin';
 import { Public } from './public';
+import { Inauguration } from './inaugurate';
 import { Logo, Spinner, Toasts, useToast } from './ui';
 
 auth.consumeRecovery();
@@ -12,7 +13,7 @@ const navigate = (to) => { location.hash = to; };
 function AuthCard({ title, children }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-emerald-50 to-blue-100 p-4">
-      <div className="card w-full max-w-sm p-6"><a href="#/" className="mb-4 block"><img src="logo.jpg" alt="Foundation logo, 2026" width="960" height="640" className="w-full rounded-xl" /></a>
+      <div className="card w-full max-w-sm p-6"><a href="#/" className="mb-4 block"><img src="logo.png" alt="Foundation logo, 2026" width="1536" height="1130" className="w-full rounded-xl" /></a>
         <h1 className="mb-4 text-center text-lg font-semibold">{title}</h1>
         {!configured && <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">The database is not connected yet. Add your Supabase URL and anon key to <code>config.js</code> (see the README).</p>}
         {children}
@@ -90,7 +91,7 @@ function App() {
     if (!user) return <Spinner />;
     return <Admin user={user} route={route.split('/')[1]} navigate={navigate} />;
   }
-  return <Public page={route} />;
+  return <Inauguration><Public page={route} /></Inauguration>;
 }
 
 createRoot(document.getElementById('root')).render(<Toasts><App /></Toasts>);
