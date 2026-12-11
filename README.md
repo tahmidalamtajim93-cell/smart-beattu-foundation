@@ -5,7 +5,7 @@ React 19 + Tailwind CSS 4 front end (built with esbuild) and Supabase (PostgreSQ
 ## Current state
 - Database: Supabase project `hdabbfkbjztfhnzdjrpw` (dashboard name "Britti"), migrations applied.
 - `public/config.js` holds its URL and publishable key (safe to publish; row level security protects data).
-- Live: https://smart-beattu.onrender.com (Render static site, rebuilds on every push to `main`).
+- Live: https://smart-beattu.onrender.com (Render static site; after a push, use Manual Deploy in Render if it does not rebuild by itself).
 - Code: https://github.com/tahmidalamtajim93-cell/smart-beattu-foundation
 
 ## 1. Optional: also publish on Cloudflare Pages
