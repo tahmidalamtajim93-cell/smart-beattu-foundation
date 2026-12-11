@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { FiGrid, FiUsers, FiHeart, FiDollarSign, FiCreditCard, FiFolder, FiCalendar, FiUserCheck, FiBell, FiBarChart2, FiSettings, FiMenu, FiLogOut, FiGlobe, FiPlus, FiDownload, FiPrinter, FiUser } from 'react-icons/fi';
+import { FiGrid, FiUsers, FiHeart, FiDollarSign, FiCreditCard, FiFolder, FiCalendar, FiUserCheck, FiBell, FiBarChart2, FiSettings, FiMenu, FiLogOut, FiGlobe, FiPlus, FiDownload, FiPrinter, FiUser, FiImage, FiAward, FiLink } from 'react-icons/fi';
 import { auth, db } from './api';
 import { access } from './entities';
 import { CrudPage } from './crud';
 import { downloadCSV, downloadPDF } from './export';
 import { Badge, Empty, ErrorBox, Logo, Spinner, day, label, money, today, useLoad, useToast } from './ui';
 
-const NAV = [['dashboard', 'Dashboard', FiGrid], ['profile', 'My membership', FiUser], ['members', 'Members', FiUsers], ['donors', 'Donors', FiHeart], ['donations', 'Donations', FiDollarSign], ['expenses', 'Expenses', FiCreditCard], ['projects', 'Projects', FiFolder], ['events', 'Events', FiCalendar], ['volunteers', 'Volunteers', FiUserCheck], ['notices', 'Notices', FiBell], ['reports', 'Reports', FiBarChart2], ['settings', 'Settings', FiSettings]];
+const NAV = [['dashboard', 'Dashboard', FiGrid], ['profile', 'My membership', FiUser], ['members', 'Members', FiUsers], ['donors', 'Donors', FiHeart], ['donations', 'Donations', FiDollarSign], ['expenses', 'Expenses', FiCreditCard], ['projects', 'Projects', FiFolder], ['events', 'Events', FiCalendar], ['volunteers', 'Volunteers', FiUserCheck], ['notices', 'Notices', FiBell], ['gallery', 'Gallery', FiImage], ['leaders', 'Committee', FiAward], ['links', 'Links', FiLink], ['reports', 'Reports', FiBarChart2], ['settings', 'Settings', FiSettings]];
 const sum = (rows) => rows.reduce((s, r) => s + Number(r.amount), 0);
 
 function Chart({ months }) {
@@ -216,7 +216,7 @@ function Settings({ user }) {
         run(() => db.update('settings', 1, Object.fromEntries(f)), 'Website information saved.');
       }}>
         <h2 className="font-semibold sm:col-span-2">Public website information</h2>
-        {[['about', 'About the foundation', true], ['mission', 'Mission', true], ['phone', 'Contact phone'], ['email', 'Contact email'], ['address', 'Address', true]].map(([k, l, area]) => (
+        {[['about', 'About the foundation', true], ['mission', 'Mission', true], ['phone', 'Contact phone'], ['email', 'Contact email'], ['address', 'Address', true], ['reg_no', 'Registration number']].map(([k, l, area]) => (
           <div key={k} className={area ? 'sm:col-span-2' : ''}><label className="label" htmlFor={k}>{l}</label>
             {area ? <textarea id={k} name={k} rows="3" className="input" defaultValue={data.info[k] || ''} /> : <input id={k} name={k} className="input" defaultValue={data.info[k] || ''} />}</div>
         ))}

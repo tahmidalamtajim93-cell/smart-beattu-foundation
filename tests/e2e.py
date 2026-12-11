@@ -40,7 +40,7 @@ with sync_playwright() as p:
         other = br.new_context().new_page(); other.goto(B + '/'); expect(other.locator('header')).to_be_visible(); assert other.get_by_role('button', name='উদ্বোধন করুন').count() == 0; other.close()
     check('inauguration happens only once', inaugurate)
     def public_pages():
-        for h in ['', 'about', 'projects', 'activities', 'events', 'notices', 'contact']:
+        for h in ['', 'committee', 'gallery', 'about', 'projects', 'activities', 'events', 'notices', 'contact']:
             pg.goto(B + '/#/' + h); pg.wait_for_load_state('networkidle'); expect(pg.locator('main')).to_be_visible()
             assert pg.get_by_text('Try again').count() == 0, h
     check('public pages load', public_pages)
@@ -103,11 +103,21 @@ with sync_playwright() as p:
         add('notice'); pg.fill('#title', 'Draft secret'); pg.fill('#body', 'x'); pg.uncheck('#is_published'); save()
     check('projects, events, participants, volunteers, notices', content)
     def shown_publicly():
-        pg.goto(B + '/#/notices'); expect(pg.get_by_text('Public notice')).to_be_visible(); assert pg.get_by_text('Draft secret').count() == 0
+        pg.goto(B + '/#/notices'); expect(pg.locator('main').get_by_text('Public notice')).to_be_visible(); assert pg.get_by_text('Draft secret').count() == 0
         pg.goto(B + '/#/projects'); expect(pg.get_by_text('Winter Relief')).to_be_visible()
         pg.goto(B + '/#/events'); expect(pg.get_by_text('Annual Meeting')).to_be_visible()
-        pg.goto(B + '/#/'); pg.wait_for_load_state('networkidle'); pg.screenshot(path=f'{SHOTS}/home.png', full_page=True)
+        pg.goto(B + '/#/')
     check('published content on public site, drafts hidden', shown_publicly)
+    def homepage_content():
+        pg.goto(B + '/#/admin/gallery'); expect(pg.locator('main h1')).to_have_text('Gallery'); add('photo'); pg.fill('#title', 'Prize day'); pg.check('#in_slider')
+        pg.set_input_files('#image_path', files=[{'name': 'g.png', 'mimeType': 'image/png', 'buffer': PNG}]); save(); expect(table()).to_contain_text('Prize day')
+        nav('Committee'); add('person'); pg.fill('#name', 'Test Chair'); pg.fill('#designation', 'Chairman'); pg.fill('#message', 'Welcome all'); save()
+        nav('Links'); add('link'); pg.fill('#title', 'Test link'); pg.fill('#url', 'https://example.com'); save()
+        pg.goto(B + '/#/'); expect(pg.locator('main').get_by_text('Prize day').first).to_be_visible(); expect(pg.get_by_text('Welcome all')).to_be_visible(); expect(pg.get_by_text('Test link')).to_be_visible(); expect(pg.get_by_text('সক্রিয় সদস্য')).to_be_visible()
+        pg.wait_for_load_state('networkidle'); pg.screenshot(path=f'{SHOTS}/home.png', full_page=True)
+        assert api('POST', '/rest/v1/links', {'title': 'x', 'url': 'https://x.com'})[0] == 403
+        assert api('POST', '/rest/v1/links', {'title': 'x', 'url': 'javascript:alert(1)'}, tok=login_api('admin'))[0] == 400
+    check('slider, gallery, committee, links appear on home page', homepage_content)
     def reports():
         pg.goto(B + '/#/admin/reports')
         for t in ['members', 'donations', 'expenses', 'projects', 'statement', 'monthly', 'annual']:

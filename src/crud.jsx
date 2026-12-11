@@ -70,6 +70,7 @@ function Form({ cfg, table, row, refs, onDone, onClose }) {
         if (f.type === 'file' && files[f.k]) { v = await storage.upload(f.bucket, f.folder, files[f.k]); uploaded.push([f.bucket, v]); }
         if (typeof v === 'string') v = v.trim();
         if (v === '' || v === undefined) v = null;
+        if (v === null && f.req && f.type === 'file') throw new Error(`Please choose a file for ${f.l}.`);
         if (v === null && f.req) throw new Error(`${f.l} is required.`);
         body[f.k] = v;
       }

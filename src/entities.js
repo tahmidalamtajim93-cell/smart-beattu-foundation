@@ -98,6 +98,39 @@ export const entities = {
       { k: 'address', l: 'Address', type: 'textarea' },
     ],
   },
+  gallery: {
+    title: 'Gallery', one: 'Photo', order: 'created_at.desc', name: 'title', profile: true,
+    columns: ['title', 'in_slider'],
+    fields: [
+      { k: 'title', l: 'Caption', req: true },
+      { k: 'image_path', l: 'Photo', type: 'file', bucket: 'media', folder: 'gallery', accept: 'image/png,image/jpeg,image/webp', req: true },
+      { k: 'video_url', l: 'Video link (optional, https://…)', type: 'url' },
+      { k: 'in_slider', l: 'Show in the big home page slider', type: 'check', def: false },
+    ],
+  },
+  leaders: {
+    title: 'Committee', one: 'Person', order: 'sort_order.asc', name: 'name', profile: true,
+    columns: ['sort_order', 'name', 'designation', 'phone'],
+    fields: [
+      { k: 'name', l: 'Name', req: true },
+      { k: 'designation', l: 'Designation', req: true },
+      { k: 'sort_order', l: 'Display order', type: 'number', min: 0, def: 1, req: true },
+      { k: 'phone', l: 'Phone (shown publicly)', type: 'tel' },
+      { k: 'email', l: 'Email (shown publicly)', type: 'email' },
+      { k: 'facebook_url', l: 'Facebook link', type: 'url' },
+      { k: 'message', l: 'Message (বাণী)', type: 'textarea' },
+      { k: 'photo_path', l: 'Photo', type: 'file', bucket: 'media', folder: 'leaders', accept: 'image/png,image/jpeg,image/webp' },
+    ],
+  },
+  links: {
+    title: 'Links', one: 'Link', order: 'sort_order.asc', name: 'title', profile: true,
+    columns: ['sort_order', 'title', 'url'],
+    fields: [
+      { k: 'title', l: 'Title', req: true },
+      { k: 'url', l: 'Web address (https://…)', type: 'url', req: true },
+      { k: 'sort_order', l: 'Display order', type: 'number', min: 0, def: 1, req: true },
+    ],
+  },
   notices: {
     title: 'Notices', one: 'Notice', order: 'notice_date.desc', name: 'title', profile: true,
     columns: ['notice_date', 'title', 'is_important', 'is_published', 'is_archived'],
@@ -114,7 +147,7 @@ export const entities = {
 };
 
 // Which admin pages each role can open. The database enforces the same rules.
-const everything = ['dashboard', 'members', 'donors', 'donations', 'expenses', 'projects', 'events', 'volunteers', 'notices', 'reports', 'settings'];
+const everything = ['dashboard', 'members', 'donors', 'donations', 'expenses', 'projects', 'events', 'volunteers', 'notices', 'gallery', 'leaders', 'links', 'reports', 'settings'];
 export const access = {
   super_admin: everything,
   admin: everything,

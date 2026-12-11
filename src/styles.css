@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@layer base { body { font-family: Inter, "Noto Sans Bengali", system-ui, sans-serif; color: var(--color-slate-800); } button:not(:disabled) { cursor: pointer; } }
+@layer base { body { font-family: "Hind Siliguri", Inter, "Noto Sans Bengali", system-ui, sans-serif; color: var(--color-slate-800); } button:not(:disabled) { cursor: pointer; } }
 @layer components {
   .card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm; }
   .h1 { @apply text-2xl font-bold tracking-tight; }
