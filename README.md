@@ -5,9 +5,10 @@ React 19 + Tailwind CSS 4 front end (built with esbuild) and Supabase (PostgreSQ
 ## Current state
 - Database: Supabase project `hdabbfkbjztfhnzdjrpw` (dashboard name "Britti"), migrations applied.
 - `public/config.js` holds its URL and publishable key (safe to publish; row level security protects data).
-- Hosting: not deployed yet.
+- Live: https://smart-beattu.onrender.com (Render static site, rebuilds on every push to `main`).
+- Code: https://github.com/tahmidalamtajim93-cell/smart-beattu-foundation
 
-## 1. Publish on Cloudflare Pages (no code needed)
+## 1. Optional: also publish on Cloudflare Pages
 1. Cloudflare dashboard > Workers & Pages > Create > Pages > **Upload assets**.
 2. Project name `smart-beattu`, upload `smart-beattu-upload.zip`, then Deploy.
 3. Your address is shown after deploying (`https://smart-beattu.pages.dev` if the name is free).
@@ -17,7 +18,7 @@ React 19 + Tailwind CSS 4 front end (built with esbuild) and Supabase (PostgreSQ
 2. Supabase > SQL Editor, run `supabase/make_super_admin.sql` with your email.
 
 ## 3. Auth settings (Supabase > Authentication)
-- URL Configuration: set **Site URL** and add a **Redirect URL** with your website address (needed for password reset).
+- URL Configuration: set **Site URL** and add a **Redirect URL** with `https://smart-beattu.onrender.com` (needed for password reset).
 - Sign In / Providers: turn **Allow new users to sign up** OFF. Add accounts from the Users page.
 - The built-in e-mail sender is heavily rate limited; set up custom SMTP for regular use.
 
